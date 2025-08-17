@@ -1,0 +1,21 @@
+{
+  "name": "translator-demo",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node --watch server.cjs",
+    "test-setup": "node test-setup.js"
+  },
+  "dependencies": {
+  "@deepgram/sdk": "^3.7.0",
+    "body-parser": "^2.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^5.12.2",
+    "twilio": "^5.8.0",
+    "ws": "^8.18.3",
+    "lamejs": "^1.2.0"
+  }
+}

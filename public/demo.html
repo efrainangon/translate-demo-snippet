@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lumo — Simple Customer UI (Language‑First)</title>
+<style>
+  :root{
+    --bg:#0b0f17;--panel:#0f1625;--muted:#8aa0b6;--fg:#eef3f7;--accent:#22d3ee;--accent2:#4f8cff;--ok:#22c55e;--border:rgba(255,255,255,.12);--radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:radial-gradient(900px 500px at 80% -10%,#162035 0%,var(--bg) 60%);color:var(--fg)}
+  .wrap{max-width:900px;margin:22px auto;padding:0 14px;display:grid;gap:14px}
+  header{display:flex;gap:12px;align-items:center}
+  .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+  .title{font-weight:900}
+  .sub{color:var(--muted);font-size:12px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card>.hdr{padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card>.body{padding:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .step{display:grid;gap:8px}
+  .step label{font-size:13px;color:var(--muted)}
+  select,input{width:100%;background:#0d1423;color:var(--fg);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:16px}
+  .bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 14px;border-radius:14px;border:0;cursor:pointer;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071019;box-shadow:var(--shadow)}
+  .ghost{background:#152139;border:1px solid #223154;color:var(--fg)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pill{display:inline-flex;gap:8px;align-items:center;background:#101a2c;border:1px solid var(--border);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:12px}
+  .bubbles{display:grid;gap:10px}
+  .bubble{background:#0f1628;border:1px solid var(--border);border-radius:14px;padding:12px;font-size:16px;line-height:1.5}
+  .bubble small{display:block;color:var(--muted);margin-top:6px}
+  .meter{height:10px;background:#0e1524;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .meter>div{height:100%;width:0;background:linear-gradient(90deg,var(--ok),#f59e0b);transition:width .25s ease}
+  .center{display:flex;align-items:center;justify-content:center}
+  .lang-chip{background:#0e1a2f;border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-weight:800}
+  .hint{color:var(--muted);font-size:12px}
+  .footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+  .kbd{background:#0b1324;border:1px solid var(--border);border-radius:8px;padding:2px 6px;font-size:12px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <div class="title">Lumo — Simple Call</div>
+        <div class="sub">3 easy steps • Large text • Bilingual labels</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="hdr">
+        <strong id="hdrTitle">Make a call / Hacer una llamada</strong>
+        <span class="pill" id="activeLang">🌐 <b>My language:</b> <span id="myLangName">Spanish</span></span>
+      </div>
+      <div class="body grid">
+        <!-- Step 1: choose my language -->
+        <div class="step">
+          <label>1) My language / <span class="hint">Mi idioma</span></label>
+          <select id="selMine" aria-label="My language">
+            <option value="es" selected>Español (Spanish)</option>
+            <option value="en">English (Inglés)</option>
+            <option value="zh">中文 (Chinese)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="pt">Português (Portuguese)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="vi">Tiếng Việt (Vietnamese)</option>
+          </select>
+        </div>
+        <!-- Step 2: choose other side language -->
+        <div class="step">
+          <label>2) Other side / <span class="hint">Otro lado</span></label>
+          <select id="selOther" aria-label="Other language">
+            <option value="en" selected>English (Inglés)</option>
+            <option value="es">Español (Spanish)</option>
+            <option value="zh">中文 (Chinese)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="pt">Português (Portuguese)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="vi">Tiếng Việt (Vietnamese)</option>
+          </select>
+        </div>
+        <!-- Step 3: number + call -->
+        <div class="step">
+          <label>3) Phone number / <span class="hint">Número</span></label>
+          <input id="phone" placeholder="(555) 010-7788" value="(555) 010-7788" />
+        </div>
+        <div class="row">
+          <button id="btnCall" class="bigbtn">▶︎ Call / Llamar</button>
+          <button id="btnEnd" class="bigbtn ghost" disabled>■ End / Terminar</button>
+        </div>
+
+        <!-- Live area (very minimal) -->
+        <div class="step">
+          <div class="row" style="align-items:center">
+            <div class="lang-chip" id="chipAB">A → B: —</div>
+            <div class="lang-chip" id="chipBA">B → A: —</div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="bubble" id="aSrc">—<small>Me / Yo</small></div>
+              <div class="bubble" id="aTgt">—<small>To other side / Para el otro lado</small></div>
+            </div>
+            <div>
+              <div class="bubble" id="bSrc">—<small>Other side / Otro lado</small></div>
+              <div class="bubble" id="bTgt">—<small>To me / Para mí</small></div>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="hint">My words → Other side latency</div>
+              <div class="meter"><div id="barAB"></div></div>
+            </div>
+            <div>
+              <div class="hint">Other side → My language latency</div>
+              <div class="meter"><div id="barBA"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick replies in MY language (auto‑translated to other side) -->
+        <div class="step">
+          <label>Quick reply / <span class="hint">Respuesta rápida</span></label>
+          <div class="row">
+            <button class="ghost" data-qr="need_note">Doctor note?</button>
+            <button class="ghost" data-qr="thank_you">Thank you</button>
+            <button class="ghost" data-qr="call_back">Please call me back</button>
+          </div>
+          <div class="hint" style="margin-top:6px">Tip: Press <span class="kbd">↵ Enter</span> to send last reply again.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hdr"><strong>My preferences / Mis preferencias</strong><span class="hint">Saved on this browser</span></div>
+      <div class="body row">
+        <div class="step">
+          <label>Default: My language</label>
+          <select id="prefMine"></select>
+        </div>
+        <div class="step">
+          <label>Default: Other side</label>
+          <select id="prefOther"></select>
+        </div>
+      </div>
+    </section>
+
+  <div class="footer">Live bridge demo using Server-Sent Events (SSE) /events endpoint.</div>
+  </div>
+
+<script>
+'use strict';
+// === Languages we show ===
+const LANGS=[
+  {code:'es', name:'Español', en:'Spanish'},
+  {code:'en', name:'English', en:'English'},
+  {code:'zh', name:'中文', en:'Chinese'},
+  {code:'ar', name:'العربية', en:'Arabic'},
+  {code:'pt', name:'Português', en:'Portuguese'},
+  {code:'hi', name:'हिन्दी', en:'Hindi'},
+  {code:'vi', name:'Tiếng Việt', en:'Vietnamese'}
+];
+const $=q=>document.querySelector(q);
+const byCode=(c)=>LANGS.find(l=>l.code===c)||LANGS[0];
+const ms = (n)=>`${Math.round(n)} ms`;
+function setBar(el, n){ el.style.width=Math.min(100,(n/1200)*100)+'%'; }
+
+// === Simple i18n phrases (demo only) ===
+const PH={
+  need_note:{
+    es:'¿Puede enviar una nota del médico?',
+    en:"Can you send a doctor's note?",
+    zh:'您可以提供医生证明吗？',
+    ar:'هل يمكنك إرسال تقرير الطبيب؟',
+    pt:'Você pode enviar um atestado médico?',
+    hi:'क्या आप डॉक्टर का नोट भेज सकते हैं?',
+    vi:'Bạn có thể gửi giấy của bác sĩ không?'
+  },
+  thank_you:{
+    es:'Gracias.', en:'Thank you.', zh:'谢谢。', ar:'شكراً.', pt:'Obrigado(a).', hi:'धन्यवाद।', vi:'Cảm ơn.'
+  },
+  call_back:{
+    es:'Por favor, devuélvame la llamada.',
+    en:'Please call me back.', zh:'请回电。', ar:'من فضلك اتصل بي لاحقًا.', pt:'Por favor, me retorne a ligação.', hi:'कृपया मुझे वापस कॉल करें।', vi:'Vui lòng gọi lại cho tôi.'
+  }
+};
+
+// === State ===
+let callActive=false;
+const state={mine:'es', other:'en'};
+
+// === Elements ===
+const selMine=$('#selMine');
+const selOther=$('#selOther');
+const hdrTitle=$('#hdrTitle');
+const myLangName=$('#myLangName');
+const chipAB=$('#chipAB');
+const chipBA=$('#chipBA');
+
+function applyLangUI(){
+  const a=byCode(state.mine), b=byCode(state.other);
+  myLangName.textContent=a.en; // show English name in header; keeps UI consistent for staff
+  chipAB.textContent=`A → B: ${a.en} → ${b.en}`;
+  chipBA.textContent=`B → A: ${b.en} → ${a.en}`;
+  // Update bilingual title
+  const titleMap={ es:'Hacer una llamada', en:'Make a call', zh:'拨打电话', ar:'إجراء مكالمة', pt:'Fazer uma ligação', hi:'कॉल करें', vi:'Gọi điện' };
+  const alt=titleMap[state.mine]||titleMap.en;
+  hdrTitle.textContent = `${titleMap.en || 'Make a call'} / ${alt}`;
+  // Save prefs
+  savePrefs();
+}
+
+async function startCall(){
+  if(callActive) return;
+  clearBubbles();
+  callActive=true;
+  $('#btnCall').disabled=true; $('#btnEnd').disabled=false;
+  try { await fetch('/outbound', { method:'POST' }); } catch(_){}
+}
+function endCall(){ callActive=false; $('#btnCall').disabled=false; $('#btnEnd').disabled=true; }
+
+function clearBubbles(){ ['#aSrc','#aTgt','#bSrc','#bTgt'].forEach(s=>{ $(s).firstChild? $(s).childNodes[0].nodeValue='—' : null; });
+  $('#barAB').style.width='0%'; $('#barBA').style.width='0%'; }
+
+function setLatency(dir,val){ setBar(dir==='AB'?$('#barAB'):$('#barBA'), val); }
+
+// SSE hookup
+const ev = new EventSource('/events');
+ev.onmessage = (e)=> {
+  try { var data = JSON.parse(e.data); } catch { return; }
+  if (!data || !data.type) return;
+  switch(data.type){
+    case 'partial':
+      if (data.speaker==='A') $('#aSrc').childNodes[0].nodeValue = data.text;
+      else $('#bSrc').childNodes[0].nodeValue = data.text;
+      break;
+    case 'final':
+      if (data.speaker==='A') $('#aSrc').childNodes[0].nodeValue = data.text;
+      else $('#bSrc').childNodes[0].nodeValue = data.text;
+      break;
+    case 'translation':
+      if (data.dir==='A2B') {
+        $('#aTgt').childNodes[0].nodeValue = data.text;
+      } else if (data.dir==='B2A') {
+        $('#bTgt').childNodes[0].nodeValue = data.text;
+      }
+      break;
+    case 'latency':
+      if (data.speaker==='A') setLatency('AB', data.totalMs || data.translateMs || 0);
+      else setLatency('BA', data.totalMs || data.translateMs || 0);
+      break;
+    case 'modes':
+      // could show active modes later
+      break;
+  }
+};
+
+// Quick replies
+function sendQuickReply(key){
+  const mine=state.mine, other=state.other; const text=PH[key]?.[mine]||PH[key]?.en||'';
+  $('#aSrc').childNodes[0].nodeValue = text;
+  // Simulated translation: show the same key in other language
+  const translated=PH[key]?.[other]||PH[key]?.en||text;
+  $('#aTgt').childNodes[0].nodeValue = translated;
+  setLatency('AB', 420 + Math.floor(Math.random()*220));
+}
+
+// Persist prefs
+function savePrefs(){ try{ localStorage.setItem('lumo.prefs', JSON.stringify(state)); }catch(_){} }
+function loadPrefs(){ try{ const x=JSON.parse(localStorage.getItem('lumo.prefs')||'{}'); if(x.mine) state.mine=x.mine; if(x.other) state.other=x.other; }catch(_){} }
+
+// Populate pref dropdowns with LANGS
+function fillPrefs(){
+  const pm=$('#prefMine'), po=$('#prefOther');
+  pm.innerHTML=''; po.innerHTML='';
+  for(const l of LANGS){ const o=document.createElement('option'); o.value=l.code; o.textContent=`${l.name} (${l.en})`; pm.appendChild(o.cloneNode(true)); po.appendChild(o); }
+  pm.value=state.mine; po.value=state.other;
+  pm.onchange=()=>{ state.mine=pm.value; selMine.value=state.mine; applyLangUI(); };
+  po.onchange=()=>{ state.other=po.value; selOther.value=state.other; applyLangUI(); };
+}
+
+// Bindings
+selMine.onchange=()=>{ state.mine=selMine.value; applyLangUI(); };
+selOther.onchange=()=>{ state.other=selOther.value; applyLangUI(); };
+$('#btnCall').onclick=startCall; $('#btnEnd').onclick=endCall;
+// Push language config to server
+async function pushConfig(){
+  try { await fetch('/ui/config',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mine: state.mine, other: state.other }) }); } catch(_){}
+}
+selMine.addEventListener('change', pushConfig);
+selOther.addEventListener('change', pushConfig);
+
+document.querySelectorAll('[data-qr]').forEach(b=> b.onclick=()=> {
+  const key = b.dataset.qr;
+  const mine=state.mine; const other=state.other; const text = PH[key]?.[mine]||PH[key]?.en||'';
+  // display immediately locally
+  $('#aSrc').childNodes[0].nodeValue = text;
+  fetch('/ui/inject',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ speaker:'A', text }) }).catch(()=>{});
+});
+
+document.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ // repeat last quick reply
+  const last=document.querySelector('[data-qr]:focus')||document.querySelector('[data-qr]'); if(last) sendQuickReply(last.dataset.qr);
+}});
+
+// Init
+loadPrefs();
+selMine.value=state.mine; selOther.value=state.other; applyLangUI(); fillPrefs();
+</script>
+</body>
+</html>
